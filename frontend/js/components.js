@@ -103,5 +103,79 @@ window.VyasaComponents = {
     initMobileNavigation,
     initDropdowns,
     initAccordions,
-    initNavigationTicker
+    initNavigationTicker,
+    initFaqFilters,
+    initNewsletter
 };
+
+function initFaqFilters() {
+    const filterBtns = document.querySelectorAll('.faq-filter-btn');
+    const sections = document.querySelectorAll('section.faq-section');
+
+    if (filterBtns.length > 0 && sections.length > 0) {
+        // Initially show only the section matching the active button, or the first one
+        let activeBtn = document.querySelector('.faq-filter-btn.active') || filterBtns[0];
+        let initialTargetId = activeBtn.getAttribute('href').substring(1);
+        
+        filterBtns.forEach(b => b.classList.remove('active'));
+        activeBtn.classList.add('active');
+
+        sections.forEach(sec => {
+            if (sec.id === initialTargetId) {
+                sec.style.display = 'block';
+            } else {
+                sec.style.display = 'none';
+            }
+        });
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const targetId = btn.getAttribute('href').substring(1);
+
+                sections.forEach(sec => {
+                    if (sec.id === targetId) {
+                        sec.style.display = 'block';
+                        sec.style.animation = 'fadeIn 0.4s ease-in-out';
+                    } else {
+                        sec.style.display = 'none';
+                        sec.style.animation = ''; // reset
+                    }
+                });
+            });
+        });
+    }
+}
+
+function initNewsletter() {
+    const newsletterForms = document.querySelectorAll('.footer-subscribe-form');
+    
+    if (newsletterForms.length > 0) {
+        newsletterForms.forEach(form => {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const input = form.querySelector('input[type="email"]');
+                const btn = form.querySelector('button[type="submit"]');
+                const originalBtnContent = btn.innerHTML;
+                
+                if (input && input.value.trim() !== '') {
+                    // Visual feedback
+                    btn.innerHTML = 'Subscribed! <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+                    btn.style.backgroundColor = '#10b981'; // Success green
+                    
+                    // Reset after 3 seconds
+                    setTimeout(() => {
+                        input.value = '';
+                        btn.innerHTML = originalBtnContent;
+                        btn.style.backgroundColor = ''; // Reset to default
+                    }, 3000);
+                }
+            });
+        });
+    }
+}

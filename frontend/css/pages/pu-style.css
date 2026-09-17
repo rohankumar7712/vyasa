@@ -103,9 +103,10 @@ body {
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    max-width: 1200px;
+    max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 40px;
+    padding: 40px var(--container-padding-desktop);
+    box-sizing: border-box;
     flex: 1;
     gap: 40px;
 }
@@ -284,9 +285,11 @@ body {
 
 /* Container reuse */
 .pu-container {
-    max-width: 1200px;
+    width: 100%;
+    max-width: var(--container-max-width);
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 var(--container-padding-desktop);
+    box-sizing: border-box;
 }
 
 /* Curriculum Section */
@@ -723,7 +726,7 @@ body {
     color: #fca311;
     margin-bottom: 5px;
 }
-.pu-stat-label {
+.pu-stat-block .pu-stat-label {
     font-size: 15px;
     color: white;
     opacity: 0.9;

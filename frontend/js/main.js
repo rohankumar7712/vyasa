@@ -142,6 +142,12 @@ document.addEventListener("DOMContentLoaded", () => {
         window.VyasaComponents.initDropdowns();
         window.VyasaComponents.initAccordions();
         window.VyasaComponents.initNavigationTicker();
+        if (window.VyasaComponents.initFaqFilters) {
+            window.VyasaComponents.initFaqFilters();
+        }
+        if (window.VyasaComponents.initNewsletter) {
+            window.VyasaComponents.initNewsletter();
+        }
     }
 
     // Initialize core animations
@@ -438,7 +444,7 @@ function initCampusVisitPopup() {
     // Find all visit buttons based on their text
     const visitButtons = Array.from(document.querySelectorAll('a, button')).filter(btn => {
         const txt = btn.textContent.trim().toLowerCase().replace('→', '').trim();
-        return txt === 'book a campus visit' || txt === 'schedule a campus visit';
+        return txt === 'book a campus visit' || txt === 'schedule a campus visit' || txt === 'book a slot / campus visit';
     });
 
     visitButtons.forEach(btn => {

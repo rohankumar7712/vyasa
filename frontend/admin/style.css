@@ -294,28 +294,33 @@ body.sidebar-collapsed .collapse-menu-btn i {
 
 /* Header */
 .top-header {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 32px;
+    display: contents;
 }
 
 .header-top-row {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border-color);
+    border-bottom: 3px solid var(--border-color);
     padding-bottom: 24px;
     margin-bottom: 24px;
     margin-left: -40px;
     margin-right: -40px;
     padding-left: 40px;
     padding-right: 40px;
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-light);
+    z-index: 100;
+    margin-top: -32px;
+    padding-top: 32px;
 }
 
 .header-bottom-row {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
+    margin-bottom: 32px;
 }
 
 .breadcrumbs {
@@ -870,6 +875,7 @@ body.sidebar-collapsed .collapse-menu-btn i {
     border-radius: 20px;
     font-size: 0.75rem;
     font-weight: 600;
+    white-space: nowrap;
 }
 
 .section-badge {

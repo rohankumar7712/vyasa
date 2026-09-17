@@ -1,0 +1,211 @@
+/* =========================================================
+   Privacy Policy Page Styles
+========================================================= */
+
+body {
+    overflow-x: clip; /* Fixes sticky positioning bugs caused by overflow-x: hidden */
+}
+
+/* Hero Section */
+.privacy-hero-section {
+    background-color: #f7f6f3;
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.privacy-hero-content {
+    margin-top: 60px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.privacy-tag {
+    font-size: 11px;
+    font-weight: 800;
+    color: #e11d48;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.privacy-title {
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 800;
+    color: #0f3a61;
+    margin-bottom: 10px;
+    line-height: 1.1;
+}
+
+.privacy-date {
+    font-size: 13px;
+    color: #6b7280;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Layout Grid */
+.privacy-layout-section {
+    background-color: #f7f6f3;
+    padding: 0 0 80px;
+}
+
+.privacy-grid {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    align-items: start;
+}
+
+/* Sidebar / Table of Contents */
+.privacy-sidebar {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 120px; /* Offset for sticky nav */
+    align-self: start;
+    height: fit-content;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 30px 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.toc-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f3a61;
+    margin-bottom: 15px;
+    padding-left: 15px;
+}
+
+.toc-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.toc-link {
+    font-size: 13px;
+    color: #4b5563;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.toc-link:hover {
+    background-color: #f3f4f6;
+    color: #111827;
+}
+
+.toc-link.active {
+    background-color: #fff1f2; /* Light red */
+    color: #e11d48;
+    font-weight: 600;
+}
+
+/* Main Content Card */
+.privacy-content {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 50px 60px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+}
+
+.policy-section {
+    margin-bottom: 50px;
+}
+
+.policy-section:last-child {
+    margin-bottom: 0;
+}
+
+.policy-section h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #0f3a61;
+    margin-bottom: 20px;
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.policy-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background-color: #e11d48;
+}
+
+.policy-section p {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.policy-section ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    margin-bottom: 15px;
+}
+
+.policy-section li {
+    font-size: 14px;
+    color: #4b5563;
+    line-height: 1.8;
+    margin-bottom: 8px;
+}
+
+/* Special styling for Contact box */
+.contact-box {
+    background-color: #f7f6f3;
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-top: 20px;
+}
+
+.contact-box h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f3a61;
+    margin-bottom: 5px;
+}
+
+.contact-box p {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .privacy-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .privacy-sidebar {
+        position: relative;
+        top: 0;
+    }
+
+    .privacy-content {
+        padding: 40px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .privacy-content {
+        padding: 30px 20px;
+    }
+    
+    .privacy-hero-content {
+        padding-bottom: 20px;
+    }
+}

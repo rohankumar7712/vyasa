@@ -8,6 +8,11 @@
     padding-bottom: 80px;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 120px; /* offset for sticky navbar */
+}
+
 /* Hero Section */
 .faq-hero {
     position: relative;
