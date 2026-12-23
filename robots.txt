@@ -1,0 +1,20 @@
+# ========================================================
+# VYASA INTERNATIONAL SCHOOL - ROBOTS.TXT
+# Defines search crawler access rules & sitemap location
+# ========================================================
+
+User-agent: *
+Allow: /
+
+# Disallow administrative, API, and sensitive system endpoints
+Disallow: /admin/
+Disallow: /api/
+Disallow: /config/
+Disallow: /database/
+Disallow: /logs/
+Disallow: /core/
+Disallow: /scratch/
+
+# Point search crawlers to XML sitemap
+Sitemap: http://localhost:8000/sitemap.xml
+

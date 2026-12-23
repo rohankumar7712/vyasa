@@ -1,0 +1,731 @@
+/* =========================================================
+   1. CONTAINERS
+========================================================= */
+
+.container {
+    width: 100%;
+    max-width: var(--container-max-width);
+    margin-inline: auto;
+    padding-inline: var(--container-padding-desktop);
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   2. NAVBAR
+========================================================= */
+
+/* =========================================================
+   2. NAVBAR & NAVIGATION (Consolidated Global Responsive)
+========================================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.96);
+    padding: 12px clamp(16px, 2.5vw, 36px);
+    border-radius: 50px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    position: relative;
+    z-index: 1000;
+    transition: border-radius 0.3s, background-color 0.3s, padding 0.3s;
+    box-sizing: border-box;
+}
+
+.navbar.sticky {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    z-index: 99999 !important;
+    border-radius: 0 !important;
+    padding: 14px clamp(16px, 2.5vw, 36px) !important;
+    animation: slideDown 0.3s ease;
+    background-color: #ffffff !important;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+@keyframes slideDown {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(0); }
+}
+
+.logo img {
+    height: 38px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+}
+
+/* Nav Links Container (Desktop) */
+.nav-links {
+    display: flex;
+    align-items: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: clamp(10px, 1.6vw, 22px);
+    height: 100%;
+}
+
+.nav-links > li {
+    display: flex;
+    align-items: center;
+    position: relative;
+    height: 100%;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--brand-blue);
+    font-weight: 700;
+    font-size: clamp(12.5px, 1.05vw, 14px);
+    transition: color 0.25s ease;
+    white-space: nowrap;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--brand-red);
+}
+
+/* Desktop Dropdown & Mega Menu */
+.dropdown-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+    padding: 10px 0;
+}
+
+.dropdown-icon {
+    display: none !important; /* Hidden on desktop viewports */
+}
+
+.has-mega-menu {
+    position: static !important;
+}
+
+.mega-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+    display: none;
+    padding: 30px 4%;
+    z-index: 10000;
+    justify-content: space-between;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+/* Invisible bridge connecting navbar and dropdown to prevent cursor gap drop */
+.mega-menu::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    left: 0;
+    width: 100%;
+    height: 28px;
+    background: transparent;
+    pointer-events: auto;
+}
+
+.has-mega-menu:hover .mega-menu,
+.has-mega-menu.hover-open .mega-menu {
+    display: flex !important;
+}
+
+.navbar.sticky .mega-menu {
+    width: calc(100% - clamp(20px, 3vw, 40px) * 2);
+    max-width: 1200px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.mega-menu-column {
+    flex: 1;
+    padding: 0 14px;
+}
+
+.mega-menu-column h4 {
+    color: var(--brand-red);
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    letter-spacing: 0.8px;
+    font-family: 'Poppins', sans-serif;
+}
+
+.mega-menu-column ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.mega-menu-column ul li {
+    margin-bottom: 9px;
+}
+
+.mega-menu-column ul li a {
+    color: #4b5563 !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    transition: color 0.25s ease, transform 0.25s ease;
+    display: inline-block;
+}
+
+.mega-menu-column ul li a:hover {
+    color: var(--brand-red) !important;
+    transform: translateX(2px);
+}
+
+/* Hamburger & Drawer Control Elements */
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 26px;
+    line-height: 1;
+    color: var(--brand-blue);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 6px;
+}
+
+.menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(15, 23, 42, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 99998;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.menu-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-drawer-header,
+.mobile-apply-li {
+    display: none !important;
+}
+
+/* --- Mobile / Tablet Viewport (<= 991px) --- */
+@media (max-width: 991px) {
+    .menu-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .navbar .apply-btn:not(.mobile-apply-btn) {
+        display: none !important;
+    }
+
+    .nav-links {
+        position: fixed !important;
+        top: 0 !important;
+        right: -100% !important;
+        width: 320px !important;
+        max-width: 85vw !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        background-color: #ffffff !important;
+        flex-direction: column !important;
+        justify-content: flex-start !important;
+        align-items: stretch !important;
+        padding: 20px 24px 36px 24px !important;
+        gap: 14px !important;
+        z-index: 99999 !important;
+        transition: right 0.32s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        box-shadow: -8px 0 30px rgba(0, 0, 0, 0.15) !important;
+        display: flex !important;
+        overflow-y: auto !important;
+        box-sizing: border-box !important;
+    }
+
+    .nav-links.active {
+        right: 0 !important;
+    }
+
+    .mobile-drawer-header {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+        padding-bottom: 12px !important;
+        margin-bottom: 6px !important;
+        border-bottom: 1px solid #f1f5f9 !important;
+    }
+
+    .drawer-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--brand-blue);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .nav-close-btn {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        background: #f1f5f9;
+        border: none;
+        border-radius: 50%;
+        font-size: 22px;
+        line-height: 1;
+        color: #64748b;
+        cursor: pointer;
+        transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-close-btn:hover {
+        background: #fee2e2;
+        color: var(--brand-red);
+    }
+
+    .nav-links > li {
+        width: 100% !important;
+        display: block !important;
+    }
+
+    .nav-links > li > a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        font-size: 15px !important;
+        font-weight: 600 !important;
+        color: var(--brand-blue) !important;
+        padding: 8px 0;
+        white-space: normal;
+    }
+
+    .dropdown-toggle {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    .dropdown-icon {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px !important;
+        font-weight: 600 !important;
+        color: var(--brand-blue) !important;
+        transition: transform 0.25s ease !important;
+        margin-left: auto !important;
+        width: 24px;
+        height: 24px;
+    }
+
+    .has-mega-menu.active .dropdown-icon {
+        transform: rotate(45deg) !important;
+        color: var(--brand-red) !important;
+    }
+
+    .has-mega-menu .mega-menu,
+    .has-mega-menu:hover .mega-menu {
+        position: static !important;
+        display: none !important;
+        flex-direction: column !important;
+        box-shadow: none !important;
+        background: #f8fafc !important;
+        border-radius: 10px !important;
+        padding: 12px 14px !important;
+        margin-top: 6px !important;
+        width: 100% !important;
+        max-height: none !important;
+    }
+
+    .has-mega-menu.active .mega-menu {
+        display: flex !important;
+    }
+
+    .mega-menu-column {
+        padding: 6px 0 !important;
+        width: 100% !important;
+        flex: none !important;
+    }
+
+    .mega-menu-column h4 {
+        font-size: 11.5px !important;
+        margin-bottom: 6px !important;
+    }
+
+    .mega-menu-column ul li {
+        margin-bottom: 6px !important;
+    }
+
+    .mega-menu-column ul li a {
+        font-size: 12px !important;
+        color: #4b5563 !important;
+    }
+
+    .mobile-apply-li {
+        display: block !important;
+        width: 100% !important;
+        margin-top: auto !important;
+        padding-top: 14px !important;
+        border-top: 1px solid #f1f5f9 !important;
+    }
+
+    .mobile-apply-btn {
+        display: block !important;
+        width: 100% !important;
+        text-align: center !important;
+        padding: 12px 20px !important;
+        border-radius: 30px !important;
+        background-color: var(--brand-red) !important;
+        color: #ffffff !important;
+        font-size: 13.5px !important;
+        font-weight: 700 !important;
+        box-shadow: 0 4px 15px rgba(225, 29, 72, 0.25) !important;
+    }
+}
+
+/* =========================================================
+   3. HERO SECTIONS
+========================================================= */
+
+.hero-section, 
+.about-hero-section, 
+.admissions-hero-section, 
+.pu-hero-section, 
+.vis-hero-section, 
+.parents-hero-section, 
+.contact-hero-section, 
+.journey-hero-section,
+.curriculum-hero-override,
+.assessment-hero,
+.faq-hero,
+.campus-hero-section,
+.achievements-hero-section,
+.facilities-hero,
+.news-hero-section,
+.resources-hero-section,
+.pu-hero,
+.idtri-hero-wrapper {
+    position: relative;
+    width: 100%;
+    background-size: cover;
+    background-position: center 60% !important;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column;
+    min-height: clamp(600px, 80vh, 900px);
+    height: auto;
+}
+
+.hero-section .hero-overlay, .about-hero-section .hero-overlay, .admissions-hero-section .hero-overlay, .pu-hero-section .hero-overlay, .vis-hero-section .hero-overlay, .parents-hero-section .hero-overlay, .contact-hero-section .hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* =========================================================
+   4. GRIDS
+========================================================= */
+
+.features-grid, .showcase-grid, .alumni-grid, .pu-faculty-grid, .facilities-grid, .programs-grid, .values-grid, .pillars-grid, .team-grid, .advisory-grid, .awards-grid, .advantage-grid, .vm-grid, .insights-grid, .cohorts-grid, .care-grid, .infra-grid, .cocurricular-grid, .pu-labs-grid, .pu-placement-grid, .pu-board-topper-grid, .pu-topper-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+/* =========================================================
+   5. FOOTER
+========================================================= */
+
+.site-footer {
+    background-color: var(--brand-red);
+    padding: 80px 0 40px 0;
+    color: #ffffff;
+}
+
+.footer-top {
+    display: grid;
+    grid-template-columns: 1.6fr 0.8fr 0.8fr 2.4fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+.footer-col-brand {
+    padding-right: 20px;
+}
+
+.footer-logo-box {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 15px 25px;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+.footer-logo {
+    height: 35px;
+    width: auto;
+    display: block;
+}
+
+.footer-desc {
+    font-family: 'Geist', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.footer-socials {
+    display: flex;
+    gap: 15px;
+}
+
+.footer-socials a {
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s ease;
+}
+
+.footer-socials a:hover {
+    opacity: 0.7;
+}
+
+.footer-heading {
+    font-family: 'Poppins', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.footer-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-menu li {
+    margin-bottom: 15px;
+}
+
+.footer-menu a {
+    font-family: 'Geist', sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.footer-menu a:hover {
+    opacity: 0.7;
+}
+
+.footer-newsletter-text {
+    font-family: 'Geist', sans-serif;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.footer-subscribe-form {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    background-color: #ffffff;
+    border-radius: 40px;
+    padding: 5px 6px 5px 18px;
+    width: 100%;
+    max-width: 480px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.footer-subscribe-form input {
+    flex: 1 1 auto;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 10px 8px 10px 0;
+    font-family: 'Geist', sans-serif;
+    font-size: 14.5px;
+    color: #1a2b4c;
+    outline: none;
+}
+
+.footer-subscribe-form button {
+    background-color: var(--brand-blue);
+    color: #ffffff;
+    border: none;
+    border-radius: 30px;
+    padding: 11px 22px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.footer-subscribe-form button:hover {
+    background-color: #082a47;
+}
+
+.footer-bottom-inner {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background-color: transparent;
+    border-radius: 40px;
+    padding: 18px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.footer-copyright {
+    font-family: 'Geist', sans-serif;
+    font-size: 13px;
+    color: #ffffff;
+}
+
+.footer-legal {
+    display: flex;
+    gap: 25px;
+}
+
+.footer-legal a {
+    font-family: 'Geist', sans-serif;
+    font-size: 13px;
+    color: #ffffff;
+    text-decoration: none;
+    transition: opacity 0.3s ease;
+}
+
+.footer-legal a:hover {
+    opacity: 0.7;
+}
+
+/* Footer Responsive Strategy */
+@media (max-width: 991px) {
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 30px;
+        margin-bottom: 45px;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-footer {
+        padding: 60px 0 75px 0; /* Extra bottom padding so floating WhatsApp button doesn't obscure content */
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 30px;
+        margin-bottom: 35px;
+    }
+
+    .footer-bottom-inner {
+        flex-direction: column;
+        gap: 12px;
+        text-align: center;
+        padding: 18px 20px;
+        border-radius: 20px;
+    }
+
+    .footer-legal {
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer-subscribe-form {
+        padding: 4px 5px 4px 14px;
+        border-radius: 35px;
+    }
+
+    .footer-subscribe-form input {
+        font-size: 13.5px;
+        padding: 9px 6px 9px 0;
+    }
+
+    .footer-subscribe-form button {
+        padding: 9px 16px;
+        font-size: 13px;
+        gap: 4px;
+    }
+}
+
+@media (max-width: 360px) {
+    .footer-subscribe-form {
+        padding: 3px 4px 3px 12px;
+    }
+
+    .footer-subscribe-form input {
+        font-size: 12.5px;
+    }
+
+    .footer-subscribe-form button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}
+
+/* =========================================================
+   6. RESPONSIVE HERO OVERRIDES
+   ========================================================= */
+@media (max-width: 767px) {
+    .hero-section, 
+    .about-hero-section, 
+    .admissions-hero-section, 
+    .pu-hero-section, 
+    .vis-hero-section, 
+    .parents-hero-section, 
+    .contact-hero-section, 
+    .journey-hero-section,
+    .curriculum-hero-override,
+    .assessment-hero,
+    .faq-hero,
+    .campus-hero-section,
+    .achievements-hero-section,
+    .facilities-hero,
+    .news-hero-section,
+    .resources-hero-section,
+    .pu-hero,
+    .idtri-hero-wrapper {
+        min-height: clamp(520px, 75vh, 650px) !important;
+        height: auto !important;
+        max-height: none !important;
+    }
+}

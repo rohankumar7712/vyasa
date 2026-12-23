@@ -1,0 +1,72 @@
+[
+    {
+        "id": 5,
+        "title": "Summer Camp 2026",
+        "description": "Join us for an exciting summer filled with learning, creativity, sports and fun.",
+        "banner": "",
+        "buttonText": "Explore Summer Camp",
+        "buttonUrl": "index.php",
+        "startDate": "2026-04-01",
+        "endDate": "2026-12-31",
+        "displayType": "floating",
+        "position": "bottom-right",
+        "status": "published",
+        "priority": 1
+    },
+    {
+        "id": 1,
+        "title": "Admissions Open for Academic Year 2026-27",
+        "description": "Applications are now being invited for Pre-Primary, Primary, Middle School, Cambridge IGCSE, and PU College streams.",
+        "banner": "",
+        "buttonText": "Apply Online",
+        "buttonUrl": "admissions.php",
+        "startDate": "2026-01-01",
+        "endDate": "2026-12-31",
+        "displayType": "floating",
+        "position": "bottom-right",
+        "status": "published",
+        "priority": 1
+    },
+    {
+        "id": 2,
+        "title": "Annual Science & Innovation Expo 2026",
+        "description": "Join us on campus to experience working robotic, environmental, and AI research projects prepared by our students.",
+        "banner": "",
+        "buttonText": "View Details",
+        "buttonUrl": "vyasa-news-and-events.php",
+        "startDate": "2026-09-01",
+        "endDate": "2026-10-30",
+        "displayType": "circular",
+        "position": "top",
+        "status": "published",
+        "priority": 2
+    },
+    {
+        "id": 3,
+        "title": "Cambridge Checkpoint & IGCSE Orientation for Parents",
+        "description": "A comprehensive briefing session on subject choices, grading systems, and global collegiate pathways.",
+        "banner": "",
+        "buttonText": "Register Now",
+        "buttonUrl": "circulars.php",
+        "startDate": "2026-08-15",
+        "endDate": "2026-11-30",
+        "displayType": "circular",
+        "position": "top",
+        "status": "published",
+        "priority": 3
+    },
+    {
+        "id": 4,
+        "title": "CBSE Grade 10 & 12 Board Exam Preparation Guidelines",
+        "description": "Official preparatory circular outlining assessment schedules, mock timetables, and teacher mentorship hours.",
+        "banner": "",
+        "buttonText": "Download Circular",
+        "buttonUrl": "uploads/circulars/sample-circular.pdf",
+        "startDate": "2026-08-01",
+        "endDate": "2026-12-31",
+        "displayType": "circular",
+        "position": "top",
+        "status": "published",
+        "priority": 4
+    }
+]
